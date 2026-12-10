@@ -1,4 +1,3 @@
-
 name: MusicMan Worker 1
 
 on:
@@ -77,4 +76,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.WORKFLOW_PAT }}
         run: |
-          gh workflow run "MusicMan Worker 1" --ref main
+          set -euo pipefail
+          echo "Restarting MusicMan Worker 1..."
+          gh workflow run worker-1.yml \
+            --repo "$GITHUB_REPOSITORY" \
+            --ref main
